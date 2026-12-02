@@ -76,21 +76,21 @@ Sujet libre seulement :
 
 Copier `FICHE_DE_CADRAGE.md` à la racine du dépôt et remplacer chaque `...`. Une ligne incertaine vaut mieux qu'une case vide. Modèle du niveau attendu : `FICHE_DE_CADRAGE_exemple.md`.
 
-- [ ] **1. L'équipe** : nom, adresse du dépôt, responsable de chaque brique (en trio, au moins une brique chacun ; en duo, deux).
-- [ ] **2. Le sujet** : le client en une ligne, sa question telle que posée, le gain visé chiffré.
-- [ ] **3. Les données** : le générateur dans `bench/`, sa graine, les données ouvertes éventuelles (source et licence), le tableau des trois échelles avec leurs volumes.
-- [ ] **4. Les quatre briques**. Pour chacune :
-  - [ ] le besoin du client en une phrase ;
-  - [ ] le critère d'acceptation (seuil chiffré) ;
-  - [ ] la taille du problème aux trois échelles ;
-  - [ ] l'approche A et l'approche B, prises dans la liste du cours de la famille ; une troisième facultative, d'où qu'elle vienne, mesurée comme les autres ;
-  - [ ] **la prédiction, écrite avant toute mesure** : laquelle gagnera, à quelle échelle, pourquoi (la complexité) ;
-  - [ ] l'instance de référence : sa taille et ce qu'elle doit piéger ;
-  - [ ] le ou la responsable.
-  - [ ] Brique 4 en sac à dos : la valeur n'est jamais égale au poids.
-- [ ] **5. Le premier sprint jusqu'au 2 décembre** : les tickets, leur brique, qui, « fini quand ». Un ticket tient en une séance au plus.
-- [ ] **6. L'IA dans l'équipe** : les outils, le chemin du fichier de contexte, `conversations-ia/`, une règle de plus que celles du cours.
-- [ ] **7. Les questions pour le 2 décembre** (par exemple : le backlog dans les issues GitHub au lieu de `BACKLOG.md` ?).
+- [x] **1. L'équipe** : nom, adresse du dépôt, responsable de chaque brique (en trio, au moins une brique chacun ; en duo, deux).
+- [x] **2. Le sujet** : le client en une ligne, sa question telle que posée, le gain visé chiffré.
+- [x] **3. Les données** : le générateur dans `bench/`, sa graine, les données ouvertes éventuelles (source et licence), le tableau des trois échelles avec leurs volumes.
+- [x] **4. Les quatre briques**. Pour chacune :
+  - [x] le besoin du client en une phrase ;
+  - [x] le critère d'acceptation (seuil chiffré) ;
+  - [x] la taille du problème aux trois échelles ;
+  - [x] l'approche A et l'approche B, prises dans la liste du cours de la famille ; une troisième facultative, d'où qu'elle vienne, mesurée comme les autres ;
+  - [x] **la prédiction, écrite avant toute mesure** : laquelle gagnera, à quelle échelle, pourquoi (la complexité) ;
+  - [x] l'instance de référence : sa taille et ce qu'elle doit piéger ;
+  - [x] le ou la responsable.
+  - [x] Brique 4 en sac à dos : la valeur n'est jamais égale au poids.
+- [x] **5. Le premier sprint jusqu'au 2 décembre** : les tickets, leur brique, qui, « fini quand ». Un ticket tient en une séance au plus.
+- [x] **6. L'IA dans l'équipe** : les outils, le chemin du fichier de contexte, `conversations-ia/`, une règle de plus que celles du cours.
+- [x] **7. Les questions pour le 2 décembre** (par exemple : le backlog dans les issues GitHub au lieu de `BACKLOG.md` ?).
 
 ### 1.4 Le générateur de données
 
