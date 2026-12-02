@@ -31,7 +31,7 @@ Sujet libre : votre cahier des charges est dans `CAHIER_DES_CHARGES.md`, à la r
 ## 3. Les données
 
 - D'où elles viennent : votre générateur, dans `bench/`, écrit avec le prompt de votre sujet (`PROMPT_GENERATEUR.md`) ; sa graine : 3469f91a472ca9b70b309df89d648d7c1abfcd8425ca319bd76e39cac893a786
-- Si vous partez de données ouvertes : la source et la licence : ...
+- Si vous partez de données ouvertes : la source et la licence : OpenStreetMap via Geofabrik (ODbL) pour calibrer le réseau, les lieux et les ravitaillements ; Copernicus DEM GLO-30 (licence Copernicus, gratuite avec citation) pour le relief.
 
 | Échelle | Ce qu'elle représente | Les volumes (ceux du cahier des charges) |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Une section par brique. Les deux approches se choisissent dans la liste du cours
 | Approche B | trigrammes + classement Levenshtein|
 | Une troisième approche, si vous en mesurez une | distance de Levenshtein|
 | La prédiction : laquelle gagnera, à quelle échelle et pourquoi (la complexité) | L'index de trigrammes, combiné à un classement par Levenshtein, gagne aux trois échelles, parce qu'il ne compare que les candidats qui partagent des trigrammes (quelques centaines) au lieu des n lieux, soit O(c · L²) et O(n · L²) pour le balayage. La Map est la plus rapide mais ne retrouve aucun nom mal tapé. À l'échelle grande, je pense que le balayage Levenshtein casse (environ 10⁸ opérations).|
-| L'instance de référence : sa taille, ce qu'elle doit piéger | 20 lieux et 5 saisies, dont 3 avec une ou deux fautes de frappe ; les suggestions attendues écrites à la main. Ce qu'elle piège en plus : [à trancher par l'équipe]. |
+| L'instance de référence : sa taille, ce qu'elle doit piéger | 20 lieux et 5 saisies, dont 3 avec une ou deux fautes de frappe ; les suggestions attendues écrites à la main. Ce qu'elle piège en plus : une saisie exacte mais sans accents ni majuscules (« col de l'echelle »), qui fait échouer une Map sans normalisation ; un nom court avec 2 fautes (« Lys » tapé « Lu »), qui perd presque tous ses trigrammes ; deux lieux presque homonymes (« Saint-Jean » et « Saint-Jeannet »), pour vérifier le classement dans les 5 premiers ; une inversion de deux lettres, qui compte pour 2 fautes selon la définition du cahier. Règle : une majuscule ou un accent manquant ne compte pas comme une faute |
 | Le ou la responsable | Olivier|
 
 ### Brique 2 - Ordonner et prioriser : proposer les meilleurs ravitaillements devant le coureur
@@ -68,7 +68,7 @@ Une section par brique. Les deux approches se choisissent dans la liste du cours
 | Approche B | tas de taille K|
 | Une troisième approche, si vous en mesurez une | tas binaire|
 | La prédiction : laquelle gagnera, à quelle échelle et pourquoi (la complexité) | Les trois approches tiennent les 50 ms aux trois échelles. Le tas de taille K devrait légèrement gagner (O(n log K), une passe, pas de copie) contre quickselect (O(n) en moyenne, mais une copie et un pire cas en O(n²) quand les scores sont égaux). L'écart sera faible devant le coût du calcul des scores. Une partition en trois parts (plus petit, égal, plus grand) évite le pire cas de quickselect avec des scores égaux. Je pense qu'aucune ne casse, même à l'échelle grande.|
-| L'instance de référence : sa taille, ce qu'elle doit piéger | 15 candidats dans le couloir, dont 2 fermés à l'heure de passage estimée, et 3 ravitaillements à afficher. Ce qu'elle piège en plus : [à trancher par l'équipe]. |
+| L'instance de référence : sa taille, ce qu'elle doit piéger | 15 candidats dans le couloir, dont 2 fermés à l'heure de passage estimée, et 3 ravitaillements à afficher. Ce qu'elle piège en plus : un des 2 points fermés a le meilleur score brut, ce qui fait échouer une approche qui filtre après la sélection ; un point ouvert maintenant mais fermé à l'heure de passage, et un autre fermé maintenant mais ouvert à l'heure de passage ; une égalité de score au 3e rang, départagée par une règle fixée (plus petit détour, puis identifiant), car quickselect ne garantit pas l'ordre ; un candidat déjà derrière le coureur ; une heure de passage après minuit, qui change le jour de la semaine. Règle d'égalité : score décroissant, puis détour croissant, puis identifiant croissant (hypothèse provisoire, à valider par l'équipe). |
 | Le ou la responsable | Tanguy |
 
 ### Brique 3 - Parcourir un réseau : tracer l'itinéraire entre deux checkpoints
@@ -82,7 +82,7 @@ Une section par brique. Les deux approches se choisissent dans la liste du cours
 | Approche B | A* |
 | Une troisième approche, si vous en mesurez une | Dijkstra simple|
 | La prédiction : laquelle gagnera, à quelle échelle et pourquoi (la complexité) | A* gagne avec une heuristique de distance à vol d'oiseau × coût minimal par km aux échelles moyenne et grande, parce qu'il explore une fraction des nœuds explorés par Dijkstra avec tas, à complexité O((V+E) log V) identique, contre O(V²) pour Dijkstra simple. Je pense que Dijkstra simple casse dès l'échelle moyenne et que Dijkstra avec tas casse à l'échelle grande (volume de rupture : 2 000 000 points).|
-| L'instance de référence : sa taille, ce qu'elle doit piéger | 10 points du réseau, 16 liens dont 2 à sens unique, 3 checkpoints et 1 section obligatoire, pour un profil de coureur donné. Ce qu'elle piège en plus : [à trancher par l'équipe]. |
+| L'instance de référence : sa taille, ce qu'elle doit piéger | 10 points du réseau, 16 liens dont 2 à sens unique, 3 checkpoints et 1 section obligatoire, pour un profil de coureur donné. Ce qu'elle piège en plus : le chemin le plus court en km n'est pas le moins coûteux (sentier pénalisé ou fort D+) ; un sens unique qui interdit le chemin le plus direct ; la section obligatoire, absente du chemin optimal sans contrainte, à suivre dans le sens imposé ; une piste cyclable de poids inférieur à 1, qui rend fausse une heuristique A* naïve (distance divisée par la vitesse) et donne un chemin non optimal. |
 | Le ou la responsable | Théo|
 
 ### Brique 4 - Optimiser sous contrainte : planifier les arrêts de ravitaillement
@@ -96,12 +96,12 @@ Une section par brique. Les deux approches se choisissent dans la liste du cours
 | Approche B | plus proche voisin|
 | Une troisième approche, si vous en mesurez une | backtracking|
 | La prédiction : laquelle gagnera, à quelle échelle et pourquoi (la complexité) | La programmation dynamique gagne aux trois échelles : elle est exacte et en O(n · w), au pire O(n²), ce qui fait environ 10⁷ opérations à l'échelle grande. Le plus proche voisin est plus rapide (O(n)) mais je pense qu'il dépasse les 5 % de temps perdu. Je pense que le backtracking (O(2ⁿ)) casse dès l'échelle moyenne.|
-| L'instance de référence : sa taille, ce qu'elle doit piéger | Un itinéraire de 150 km, 8 arrêts possibles, une autonomie de 50 km ; le meilleur plan calculé à la main. Ce qu'elle piège en plus : [à trancher par l'équipe]. |
+| L'instance de référence : sa taille, ce qu'elle doit piéger | Un itinéraire de 150 km, 8 arrêts possibles, une autonomie de 50 km ; le meilleur plan calculé à la main. Ce qu'elle piège en plus : un placement des arrêts où le glouton (prendre l'arrêt le plus proche, ou aller le plus loin possible) rend un plan plus de 5 % au-dessus de l'optimal calculé à la main ; un arrêt qui ne fournit que de la nourriture et ne compte pas pour l'eau ; un arrêt fermé à l'heure de passage ; deux arrêts séparés d'exactement 50 km, pour vérifier que 50 km pile est accepté ; une variante à part avec un trou de plus de 50 km sans point d'eau, où l'algorithme doit répondre « aucun plan possible » au lieu de dépasser l'autonomie. Bornes : le départ vaut un point d'eau au km 0, l'arrivée impose un dernier écart ≤ autonomie, sans temps perdu ni pour l'un ni pour l'autre (hypothèse provisoire, à valider par l'équipe). |
 | Le ou la responsable | Olivier|
 
 Si votre brique 4 est un problème de chargement (le sac à dos), la valeur des éléments n'est pas partout égale à leur poids : sinon, tous les rapports valeur sur poids valent 1 et le glouton par ratio ne départage rien.
 
-## 5. Le premier sprint, jusqu'au 2 décembreO(c · L²)
+## 5. Le premier sprint, jusqu'au 2 décembre
 
 Un ticket est une tâche qu'une personne finit en une séance au plus. Il est fini quand son test passe, que son responsable l'explique sans l'IA et que le journal IA est à jour.
 
