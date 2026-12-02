@@ -28,7 +28,7 @@ Rappels qui valent pour toutes les étapes :
   - 3 : Panier Girondin ;
   - 4 : Festival des Quais ;
   - 5 : Tremplin Alternance.
-- [ ] Relire le cahier des charges du sujet choisi (`EFREI_AlgoComparative_CDC<n>_*.pdf`) : la question du client, les quatre briques et leurs seuils, les trois échelles.
+- [x] Relire le cahier des charges du sujet choisi (`EFREI_AlgoComparative_CDC<n>_*.pdf`) : la question du client, les quatre briques et leurs seuils, les trois échelles.
 
 Sujet libre seulement :
 
@@ -37,7 +37,7 @@ Sujet libre seulement :
 - [x] Itérer jusqu'à ce que le tableau « Contrôle du cadre » soit entièrement OK (R1 à R9) ; relire chaque chiffre.
 - [x] Le copier dans `CAHIER_DES_CHARGES.md` à la racine du dépôt.
 - [x] Ajouter une ligne dans `JOURNAL_IA.md` et commiter l'export de la conversation dans `conversations-ia/`.
-- [ ] Vérifier que le sujet ne fait pas partie de ce qui est refusé :
+- [x] Vérifier que le sujet ne fait pas partie de ce qui est refusé :
   - une brique plaquée ;
   - une variante des sujets 2 à 5 ;
   - un sujet déjà rendu ailleurs ;
