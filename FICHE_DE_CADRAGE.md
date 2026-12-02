@@ -24,7 +24,7 @@ En trio, chacun est responsable d'au moins une brique ; en duo, chacun en a deux
 - Le sujet choisi (1 pour le sujet libre ; 2, 3, 4 ou 5) : 1, le sujet libre.
 - Le client, en une ligne (l'entreprise, son activité) : Rine, plateforme de planification d'itinéraires de bikepacking et d'ultra-distance, 18 000 cyclistes inscrits, environ 2 500 itinéraires préparés par mois.
 - Sa question, telle que le cahier des charges la pose : "Jusqu'à quelle taille de carte, du département à l'Europe entière, la plateforme peut-elle encore calculer un itinéraire à checkpoints et son plan de ravitaillement dans les délais exigés plus bas ?"
-- Ce que votre application vise à lui faire gagner, chiffré (la mesure le confirmera ou non) : [à trancher par l'équipe : l'échelle visée, par exemple tenir les quatre seuils jusqu'à ... points du réseau].
+- Ce que votre application vise à lui faire gagner, chiffré (la mesure le confirmera ou non) : tenir les quatre seuils à l'échelle moyenne (deux pays, 500 000 points et 1 200 000 liens du réseau, itinéraire de 2 000 km), et donner par la mesure, brique par brique, le volume où le premier seuil casse entre 500 000 et 5 000 000 points du réseau.
 
 Sujet libre : votre cahier des charges est dans `CAHIER_DES_CHARGES.md`, à la racine du dépôt.
 
