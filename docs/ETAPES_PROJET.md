@@ -64,7 +64,7 @@ Sujet libre seulement :
 ```
 
 - [x] Écrire le fichier de contexte donné à l'IA : `CLAUDE.md`, `AGENTS.md` ou un texte à coller en tête de chaque conversation. Garder ce que l'IA ne peut pas deviner : les règles de l'équipe et les règles métier faciles à rater. Supprimer ce que le code et le cahier des charges disent déjà.
-- [x] (Optionnel) Créer le GitHub Project :
+- [ ] (Optionnel) Créer le GitHub Project :
   - une milestone par sprint ;
   - un label par brique ;
   - une issue par ticket ;
