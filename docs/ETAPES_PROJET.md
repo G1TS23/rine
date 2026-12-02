@@ -33,10 +33,10 @@ Rappels qui valent pour toutes les étapes :
 Sujet libre seulement :
 
 - [x] Remplir en équipe, **sans IA**, la partie « VOTRE IDÉE » de `PROMPT_SUJET_LIBRE.md`.
-- [ ] Faire rédiger le cahier des charges avec ce prompt, **tel quel** : le modifier est une utilisation non autorisée.
-- [ ] Itérer jusqu'à ce que le tableau « Contrôle du cadre » soit entièrement OK (R1 à R9) ; relire chaque chiffre.
-- [ ] Le copier dans `CAHIER_DES_CHARGES.md` à la racine du dépôt.
-- [ ] Ajouter une ligne dans `JOURNAL_IA.md` et commiter l'export de la conversation dans `conversations-ia/`.
+- [x] Faire rédiger le cahier des charges avec ce prompt, **tel quel** : le modifier est une utilisation non autorisée.
+- [x] Itérer jusqu'à ce que le tableau « Contrôle du cadre » soit entièrement OK (R1 à R9) ; relire chaque chiffre.
+- [x] Le copier dans `CAHIER_DES_CHARGES.md` à la racine du dépôt.
+- [x] Ajouter une ligne dans `JOURNAL_IA.md` et commiter l'export de la conversation dans `conversations-ia/`.
 - [ ] Vérifier que le sujet ne fait pas partie de ce qui est refusé :
   - une brique plaquée ;
   - une variante des sujets 2 à 5 ;
